@@ -284,7 +284,7 @@ def make_env_cfg(
     cfg.rewards["air_time"].params["threshold_min"] = 0.05
     cfg.rewards["air_time"].params["threshold_max"] = 0.35
 
-    cfg.rewards["body_ang_vel"].weight = -0.02
+    cfg.rewards["body_ang_vel"].weight = -0.05
     cfg.rewards["angular_momentum"].weight = -0.01
     cfg.rewards["dof_pos_limits"].weight = -0.3
 
@@ -321,11 +321,11 @@ def make_env_cfg(
     )
     cfg.rewards["terminated_penalty"] = RewardTermCfg(
         func=sprint_rewards.terminated_penalty,
-        weight=-250.0,  # scaled by dt=0.02 -> -5.0 penalty on fall
+        weight=-600.0,  # scaled by dt=0.02 -> -12.0 penalty on fall
     )
 
-    # Action smoothness: kept gentle so rapid sprint leg cycling is allowed.
-    cfg.rewards["action_rate_l2"].weight = -0.05
+    # Action smoothness: gently tightened to curb high-speed wobble/roll.
+    cfg.rewards["action_rate_l2"].weight = -0.10
 
     cfg.rewards["foot_clearance"].weight = 0.0
     cfg.rewards["foot_clearance"].params["command_threshold"] = 0.01
@@ -827,7 +827,7 @@ RL_CFG = RslRlOnPolicyRunnerCfg(
     wandb_project="mjlab_microduck",
     experiment_name="sprint_2m",  # logs/rsl_rl/sprint_2m/
     run_name="sprint_2m",
-    save_interval=100,
+    save_interval=50,
     num_steps_per_env=24,
     max_iterations=50_000,
 )
