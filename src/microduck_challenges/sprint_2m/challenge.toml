@@ -6,7 +6,7 @@ kind  = "perpetual"
 
 [recipe]                  # warm-started sprint recipe
 num_envs       = 4096
-max_iterations = 750
+max_iterations = 1500
 seed           = 1
 
 [params.forward_reward]
@@ -17,12 +17,12 @@ max   = 5.0
 
 [params.upright_reward]
 label = "Stay upright"
-value = 2.5
+value = 0.5
 min   = 0.5
 max   = 5.0
 
 [params.step_reward]
 label = "Lift your feet"
-value = 0.5
+value = 0.0
 min   = 0.0
 max   = 6.0

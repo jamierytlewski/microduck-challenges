@@ -18,7 +18,7 @@ from ..tug_of_war.opponent import load_actor
 BASE_POLICY = Path(__file__).with_name("base_policy.onnx")
 DEFAULT_WALKER = Path(__file__).resolve().parent.parent / "sock_heist_6m" / "walker.onnx"
 WALKER_SEEN = 502 * 24 * 4096
-WARM_START_STD = 0.22
+WARM_START_STD = 0.45
 
 
 def _resolve_base_policy() -> Path:

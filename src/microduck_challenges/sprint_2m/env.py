@@ -215,7 +215,7 @@ def make_env_cfg(
 
     # Base configuration
     cfg = make_velocity_env_cfg()
-    cfg.episode_length_s = 4.0  # 200 steps: concentrate on 0-2 s launch + acceleration
+    cfg.episode_length_s = 2.5  # 125 steps: 0.50 s untimed settle + 2.00 s race window
 
     # Robot setup
     cfg.scene.entities = {"robot": MICRODUCK_WALK_ROBOT_CFG}
@@ -241,13 +241,13 @@ def make_env_cfg(
         "robot", joint_names=(r"^(?!passive_|.*neck.*|.*head.*).*",)
     )
     cfg.rewards["pose"].params["walking_threshold"] = 0.01
-    cfg.rewards["pose"].weight = 0.1
+    cfg.rewards["pose"].weight = 0.0
 
     # Body-specific reward configurations
     cfg.rewards["upright"].params["asset_cfg"].body_names = ("trunk_base",)
-    # upright: widened std to allow natural 15-25° forward sprint lean.
+    # upright: widened std=1.0 so the ~45 deg forward lean and finish lunge are unpenalized.
     cfg.rewards["upright"].weight = knobs["upright_reward"]
-    cfg.rewards["upright"].params["std"] = math.sqrt(0.15)
+    cfg.rewards["upright"].params["std"] = 1.0
 
     # Foot-specific configurations. In mjlab 1.3.0 foot_swing_height is fully
     # sensor-driven (no asset_cfg); only foot_clearance/foot_slip still carry an
@@ -258,9 +258,8 @@ def make_env_cfg(
     # Body-specific configurations
     cfg.rewards["body_ang_vel"].params["asset_cfg"].body_names = ("trunk_base",)
 
-    # foot_slip deliberately weak (-0.1, not -1.0): -1.0 was too restrictive
-    # for this robot's pivot-heavy turning.
-    cfg.rewards["foot_slip"].weight = -0.1
+    # foot_slip disabled for all-out sprint launch and finish lunge.
+    cfg.rewards["foot_slip"].weight = 0.0
     cfg.rewards["foot_slip"].params["command_threshold"] = 0.01
 
     cfg.rewards.pop("soft_landing", None)
@@ -271,27 +270,25 @@ def make_env_cfg(
     # reach the body, but a positive signal here keeps it well clear.
     cfg.rewards["self_collisions"] = RewardTermCfg(
         func=mdp.self_collision_cost,
-        weight=-1.0,
+        weight=-0.5,
         params={"sensor_name": self_collision_cfg.name},
     )
 
 
-    # air_time window [0.125, 0.300] s. NOTE: standing still at zero command is
-    # taught by the standing_envs curriculum (→25% standing envs by ~iter 2000),
-    # not by an explicit stillness/no-stepping term.
+    # air_time window [0.05, 0.35] s; weight controlled by challenge.toml knob.
     cfg.rewards["air_time"].weight = knobs["step_reward"]
     cfg.rewards["air_time"].params["command_threshold"] = 0.01
     cfg.rewards["air_time"].params["threshold_min"] = 0.05
     cfg.rewards["air_time"].params["threshold_max"] = 0.35
 
-    cfg.rewards["body_ang_vel"].weight = -0.05
-    cfg.rewards["angular_momentum"].weight = -0.01
-    cfg.rewards["dof_pos_limits"].weight = -0.3
+    cfg.rewards["body_ang_vel"].weight = 0.0
+    cfg.rewards["angular_momentum"].weight = 0.0
+    cfg.rewards["dof_pos_limits"].weight = 0.0
 
     # Velocity tracking rewards (kept wired to knobs; widened std so exceeding cmd_x isn't punished)
     cfg.rewards["track_linear_velocity"].weight = knobs["forward_reward"]
-    cfg.rewards["track_linear_velocity"].params["std"] = 1.0
-    cfg.rewards["track_angular_velocity"].weight = 0.5
+    cfg.rewards["track_linear_velocity"].params["std"] = 1.5
+    cfg.rewards["track_angular_velocity"].weight = 0.2
     cfg.rewards["track_angular_velocity"].params["std"] = math.sqrt(0.5)
 
     # Walk straight. The Arena commands yaw 0 and never tells the policy its
@@ -304,28 +301,37 @@ def make_env_cfg(
     # heading error (heading_error, below) so it can value what this term pays.
     cfg.rewards["heading_hold"] = RewardTermCfg(
         func=microduck_mdp.heading_hold_reward,
-        weight=3.0,
-        params={"std": 0.20, "asset_cfg": SceneEntityCfg("robot")},
+        weight=1.0,
+        params={"std": 0.30, "asset_cfg": SceneEntityCfg("robot")},
     )
 
-    # Primary high-speed sprint rewards (lane-aligned velocity, drift penalty, fall penalty)
+    # Arena-exact high-speed sprint rewards (no upright gate; time-scaled 2.0 m finish bonus)
     cfg.rewards["sprint_velocity"] = RewardTermCfg(
         func=sprint_rewards.sprint_velocity,
-        weight=16.0,
-        params={"max_vel": 3.0},
+        weight=15.0,
+        params={"max_vel": 3.5},
+    )
+    cfg.rewards["finish_bonus"] = RewardTermCfg(
+        func=sprint_rewards.finish_bonus,
+        weight=2500.0,  # scaled by dt=0.02 -> +50 to +200 on crossing 2.0 m
     )
     cfg.rewards["lateral_drift"] = RewardTermCfg(
         func=sprint_rewards.lateral_drift_penalty,
-        weight=-3.5,
+        weight=-1.5,
         params={"max_lat_vel": 2.0},
     )
+    cfg.rewards["lane_wall"] = RewardTermCfg(
+        func=sprint_rewards.lane_wall_penalty,
+        weight=-15.0,
+        params={"safe_half_width": 0.22},
+    )
     cfg.rewards["terminated_penalty"] = RewardTermCfg(
-        func=sprint_rewards.terminated_penalty,
-        weight=-600.0,  # scaled by dt=0.02 -> -12.0 penalty on fall
+        func=sprint_rewards.fall_penalty,
+        weight=-1500.0,  # scaled by dt=0.02 -> -30.0 on fall/NaN, never on crossed_finish
     )
 
-    # Action smoothness: slightly loosened for faster leg turnover while keeping stability.
-    cfg.rewards["action_rate_l2"].weight = -0.07
+    # Action smoothness: minimal so explosive head counterweight & sprint strides are free.
+    cfg.rewards["action_rate_l2"].weight = -0.005
 
     cfg.rewards["foot_clearance"].weight = 0.0
     cfg.rewards["foot_clearance"].params["command_threshold"] = 0.01
@@ -359,7 +365,15 @@ def make_env_cfg(
     # MuJoCo can produce NaN joint positions on extreme contact impulses.
     # Terminating immediately resets to a valid state before NaN propagates
     # into the observation buffer and corrupts network weights.
-    cfg.terminations["fell_over"].params["limit_angle"] = math.radians(60.0)  # matches Arena fall tilt
+    # Arena-exact fall hold (0.30 s = 15 steps at >60 deg) and 2.0 m finish line termination.
+    cfg.terminations["fell_over"] = TerminationTermCfg(
+        func=sprint_rewards.arena_fell_over,
+        time_out=False,
+    )
+    cfg.terminations["crossed_finish"] = TerminationTermCfg(
+        func=sprint_rewards.crossed_finish,
+        time_out=False,
+    )
     cfg.terminations["nan_state"] = TerminationTermCfg(
         func=microduck_mdp.robot_state_is_nan,
         time_out=False,
@@ -525,8 +539,9 @@ def make_env_cfg(
         func=mdp.base_lin_vel,
         scale=1.0,
     )
-    # Privileged too: the heading error heading_hold prices.
+    # Privileged too: the heading error heading_hold prices, and 4D race state.
     cfg.observations["critic"].terms["heading_error"] = ObservationTermCfg(func=heading_error)
+    cfg.observations["critic"].terms["race_state"] = ObservationTermCfg(func=sprint_rewards.race_state_obs)
 
     # Determine gravity/accelerometer term name based on flag
     gravity_term_name = "projected_gravity" if USE_PROJECTED_GRAVITY else "raw_accelerometer"
@@ -687,7 +702,7 @@ def make_env_cfg(
     # (no all-or-nothing).
     cfg.rewards["head_pose_tracking"] = RewardTermCfg(
         func=microduck_mdp.head_pose_tracking,
-        weight=0.1,
+        weight=0.0,  # free the 280 g head counterweight for explosive sprint launch
         params={"command_name": "head_pose", "std": 0.5},
     )
     # body_pose: infra kept intact but DISABLED (weight 0) — the obs slot and
@@ -813,7 +828,7 @@ RL_CFG = RslRlOnPolicyRunnerCfg(
         value_loss_coef=1.0,
         use_clipped_value_loss=True,
         clip_param=0.2,
-        entropy_coef=0.015,
+        entropy_coef=0.02,
         num_learning_epochs=5,
         num_mini_batches=4,
         learning_rate=1.0e-3,
