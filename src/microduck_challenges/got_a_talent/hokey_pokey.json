@@ -1,0 +1,4190 @@
+{
+  "timeline_version": 2,
+  "duration_s": 20.0,
+  "ducks": [
+    {
+      "policy": "self",
+      "start": {
+        "x": -0.65,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.0,
+          "twist": [
+            0,
+            -1,
+            0
+          ],
+          "head": [
+            -0.1,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 6.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8.5,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 9.3,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 10.1,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 10.9,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 11.5,
+          "twist": [
+            0,
+            0,
+            2.2
+          ],
+          "head": [
+            0.0,
+            0.15,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.0,
+            0.85
+          ]
+        },
+        {
+          "t": 14.2,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 15.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.25,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 16.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.0,
+            0.25,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 17.5,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 18.8,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.3,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "t": 19.4,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "voice": {
+        "pitch": 0.3,
+        "brightness": 0.45,
+        "vibrato": 0.25
+      },
+      "song": [
+        {
+          "t": 1.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 1.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 2.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 3.02,
+          "note": "A4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 4.0,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.28,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.56,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.84,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 5.14,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 5.52,
+          "note": "F4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "oo"
+        },
+        {
+          "t": 6.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 6.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 7.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 8.02,
+          "note": "A4",
+          "for": 0.36,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 8.5,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 8.8,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.1,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 9.4,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.7,
+          "note": "G4",
+          "for": 0.32,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 10.06,
+          "note": "E4",
+          "for": 0.44,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 11.5,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 11.76,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 12.02,
+          "note": "B4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 12.28,
+          "note": "A4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.54,
+          "note": "G4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.86,
+          "note": "A4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 13.18,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 13.54,
+          "note": "C5",
+          "for": 0.46,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 15.0,
+          "note": "G4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.36,
+          "note": "A4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.72,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 16.1,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 17.55,
+          "note": "G4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "oh"
+        },
+        {
+          "t": 17.85,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 18.15,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "eh"
+        },
+        {
+          "t": 18.8,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ah"
+        }
+      ]
+    },
+    {
+      "policy": "self",
+      "start": {
+        "x": -0.46,
+        "y": -0.46,
+        "yaw": 45.0
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.0,
+          "twist": [
+            0,
+            -1,
+            0
+          ],
+          "head": [
+            -0.1,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 6.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8.5,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 9.3,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 10.1,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 10.9,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 11.5,
+          "twist": [
+            0,
+            0,
+            2.2
+          ],
+          "head": [
+            0.0,
+            0.15,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.0,
+            0.85
+          ]
+        },
+        {
+          "t": 14.2,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 15.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.25,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 16.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.0,
+            0.25,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 17.5,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 18.8,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.3,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "t": 19.4,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "voice": {
+        "pitch": 0.36,
+        "brightness": 0.6,
+        "vibrato": 0.45
+      },
+      "song": [
+        {
+          "t": 1.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 1.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 2.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 3.02,
+          "note": "A4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 4.0,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.28,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.56,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.84,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 5.14,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 5.52,
+          "note": "F4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "oo"
+        },
+        {
+          "t": 6.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 6.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 7.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 8.02,
+          "note": "A4",
+          "for": 0.36,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 8.5,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 8.8,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.1,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 9.4,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.7,
+          "note": "G4",
+          "for": 0.32,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 10.06,
+          "note": "E4",
+          "for": 0.44,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 11.5,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 11.76,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 12.02,
+          "note": "B4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 12.28,
+          "note": "A4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.54,
+          "note": "G4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.86,
+          "note": "A4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 13.18,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 13.54,
+          "note": "C5",
+          "for": 0.46,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 15.0,
+          "note": "G4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.36,
+          "note": "A4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.72,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 16.1,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 17.55,
+          "note": "G4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "oh"
+        },
+        {
+          "t": 17.85,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 18.15,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "eh"
+        },
+        {
+          "t": 18.8,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ah"
+        }
+      ]
+    },
+    {
+      "policy": "self",
+      "start": {
+        "x": -0.0,
+        "y": -0.65,
+        "yaw": 90.0
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.0,
+          "twist": [
+            0,
+            -1,
+            0
+          ],
+          "head": [
+            -0.1,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 6.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8.5,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 9.3,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 10.1,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 10.9,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 11.5,
+          "twist": [
+            0,
+            0,
+            2.2
+          ],
+          "head": [
+            0.0,
+            0.15,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.0,
+            0.85
+          ]
+        },
+        {
+          "t": 14.2,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 15.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.25,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 16.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.0,
+            0.25,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 17.5,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 18.8,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.3,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "t": 19.4,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "voice": {
+        "pitch": 0.43,
+        "brightness": 0.75,
+        "vibrato": 0.25
+      },
+      "song": [
+        {
+          "t": 1.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 1.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 2.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 3.02,
+          "note": "A4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 4.0,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.28,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.56,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.84,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 5.14,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 5.52,
+          "note": "F4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "oo"
+        },
+        {
+          "t": 6.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 6.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 7.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 8.02,
+          "note": "A4",
+          "for": 0.36,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 8.5,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 8.8,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.1,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 9.4,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.7,
+          "note": "G4",
+          "for": 0.32,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 10.06,
+          "note": "E4",
+          "for": 0.44,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 11.5,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 11.76,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 12.02,
+          "note": "B4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 12.28,
+          "note": "A4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.54,
+          "note": "G4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.86,
+          "note": "A4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 13.18,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 13.54,
+          "note": "C5",
+          "for": 0.46,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 15.0,
+          "note": "G4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.36,
+          "note": "A4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.72,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 16.1,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 17.55,
+          "note": "G4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "oh"
+        },
+        {
+          "t": 17.85,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 18.15,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "eh"
+        },
+        {
+          "t": 18.8,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ah"
+        }
+      ]
+    },
+    {
+      "policy": "self",
+      "start": {
+        "x": 0.46,
+        "y": -0.46,
+        "yaw": 135.0
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.0,
+          "twist": [
+            0,
+            -1,
+            0
+          ],
+          "head": [
+            -0.1,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 6.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8.5,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 9.3,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 10.1,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 10.9,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 11.5,
+          "twist": [
+            0,
+            0,
+            2.2
+          ],
+          "head": [
+            0.0,
+            0.15,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.0,
+            0.85
+          ]
+        },
+        {
+          "t": 14.2,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 15.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.25,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 16.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.0,
+            0.25,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 17.5,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 18.8,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.3,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "t": 19.4,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "voice": {
+        "pitch": 0.49,
+        "brightness": 0.45,
+        "vibrato": 0.45
+      },
+      "song": [
+        {
+          "t": 1.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 1.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 2.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 3.02,
+          "note": "A4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 4.0,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.28,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.56,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.84,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 5.14,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 5.52,
+          "note": "F4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "oo"
+        },
+        {
+          "t": 6.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 6.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 7.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 8.02,
+          "note": "A4",
+          "for": 0.36,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 8.5,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 8.8,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.1,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 9.4,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.7,
+          "note": "G4",
+          "for": 0.32,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 10.06,
+          "note": "E4",
+          "for": 0.44,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 11.5,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 11.76,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 12.02,
+          "note": "B4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 12.28,
+          "note": "A4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.54,
+          "note": "G4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.86,
+          "note": "A4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 13.18,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 13.54,
+          "note": "C5",
+          "for": 0.46,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 15.0,
+          "note": "G4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.36,
+          "note": "A4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.72,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 16.1,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 17.55,
+          "note": "G4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "oh"
+        },
+        {
+          "t": 17.85,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 18.15,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "eh"
+        },
+        {
+          "t": 18.8,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ah"
+        }
+      ]
+    },
+    {
+      "policy": "self",
+      "start": {
+        "x": 0.65,
+        "y": -0.0,
+        "yaw": 180.0
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.0,
+          "twist": [
+            0,
+            -1,
+            0
+          ],
+          "head": [
+            -0.1,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 6.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8.5,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 9.3,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 10.1,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 10.9,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 11.5,
+          "twist": [
+            0,
+            0,
+            2.2
+          ],
+          "head": [
+            0.0,
+            0.15,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.0,
+            0.85
+          ]
+        },
+        {
+          "t": 14.2,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 15.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.25,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 16.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.0,
+            0.25,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 17.5,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 18.8,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.3,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "t": 19.4,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "voice": {
+        "pitch": 0.56,
+        "brightness": 0.6,
+        "vibrato": 0.25
+      },
+      "song": [
+        {
+          "t": 1.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 1.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 2.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 3.02,
+          "note": "A4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 4.0,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.28,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.56,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.84,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 5.14,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 5.52,
+          "note": "F4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "oo"
+        },
+        {
+          "t": 6.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 6.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 7.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 8.02,
+          "note": "A4",
+          "for": 0.36,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 8.5,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 8.8,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.1,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 9.4,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.7,
+          "note": "G4",
+          "for": 0.32,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 10.06,
+          "note": "E4",
+          "for": 0.44,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 11.5,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 11.76,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 12.02,
+          "note": "B4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 12.28,
+          "note": "A4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.54,
+          "note": "G4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.86,
+          "note": "A4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 13.18,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 13.54,
+          "note": "C5",
+          "for": 0.46,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 15.0,
+          "note": "G4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.36,
+          "note": "A4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.72,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 16.1,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 17.55,
+          "note": "G4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "oh"
+        },
+        {
+          "t": 17.85,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 18.15,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "eh"
+        },
+        {
+          "t": 18.8,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ah"
+        }
+      ]
+    },
+    {
+      "policy": "self",
+      "start": {
+        "x": 0.46,
+        "y": 0.46,
+        "yaw": -135.0
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.0,
+          "twist": [
+            0,
+            -1,
+            0
+          ],
+          "head": [
+            -0.1,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 6.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8.5,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 9.3,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 10.1,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 10.9,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 11.5,
+          "twist": [
+            0,
+            0,
+            2.2
+          ],
+          "head": [
+            0.0,
+            0.15,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.0,
+            0.85
+          ]
+        },
+        {
+          "t": 14.2,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 15.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.25,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 16.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.0,
+            0.25,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 17.5,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 18.8,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.3,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "t": 19.4,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "voice": {
+        "pitch": 0.62,
+        "brightness": 0.75,
+        "vibrato": 0.45
+      },
+      "song": [
+        {
+          "t": 1.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 1.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 2.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 3.02,
+          "note": "A4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 4.0,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.28,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.56,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.84,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 5.14,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 5.52,
+          "note": "F4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "oo"
+        },
+        {
+          "t": 6.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 6.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 7.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 8.02,
+          "note": "A4",
+          "for": 0.36,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 8.5,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 8.8,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.1,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 9.4,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.7,
+          "note": "G4",
+          "for": 0.32,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 10.06,
+          "note": "E4",
+          "for": 0.44,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 11.5,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 11.76,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 12.02,
+          "note": "B4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 12.28,
+          "note": "A4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.54,
+          "note": "G4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.86,
+          "note": "A4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 13.18,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 13.54,
+          "note": "C5",
+          "for": 0.46,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 15.0,
+          "note": "G4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.36,
+          "note": "A4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.72,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 16.1,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 17.55,
+          "note": "G4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "oh"
+        },
+        {
+          "t": 17.85,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 18.15,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "eh"
+        },
+        {
+          "t": 18.8,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ah"
+        }
+      ]
+    },
+    {
+      "policy": "self",
+      "start": {
+        "x": 0.0,
+        "y": 0.65,
+        "yaw": -90.0
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.0,
+          "twist": [
+            0,
+            -1,
+            0
+          ],
+          "head": [
+            -0.1,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 6.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8.5,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 9.3,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 10.1,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 10.9,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 11.5,
+          "twist": [
+            0,
+            0,
+            2.2
+          ],
+          "head": [
+            0.0,
+            0.15,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.0,
+            0.85
+          ]
+        },
+        {
+          "t": 14.2,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 15.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.25,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 16.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.0,
+            0.25,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 17.5,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 18.8,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.3,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "t": 19.4,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "voice": {
+        "pitch": 0.69,
+        "brightness": 0.45,
+        "vibrato": 0.25
+      },
+      "song": [
+        {
+          "t": 1.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 1.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 2.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 3.02,
+          "note": "A4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 4.0,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.28,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.56,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.84,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 5.14,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 5.52,
+          "note": "F4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "oo"
+        },
+        {
+          "t": 6.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 6.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 7.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 8.02,
+          "note": "A4",
+          "for": 0.36,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 8.5,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 8.8,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.1,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 9.4,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.7,
+          "note": "G4",
+          "for": 0.32,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 10.06,
+          "note": "E4",
+          "for": 0.44,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 11.5,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 11.76,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 12.02,
+          "note": "B4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 12.28,
+          "note": "A4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.54,
+          "note": "G4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.86,
+          "note": "A4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 13.18,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 13.54,
+          "note": "C5",
+          "for": 0.46,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 15.0,
+          "note": "G4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.36,
+          "note": "A4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.72,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 16.1,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 17.55,
+          "note": "G4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "oh"
+        },
+        {
+          "t": 17.85,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 18.15,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "eh"
+        },
+        {
+          "t": 18.8,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ah"
+        }
+      ]
+    },
+    {
+      "policy": "self",
+      "start": {
+        "x": -0.46,
+        "y": 0.46,
+        "yaw": -45.0
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.0,
+          "twist": [
+            0,
+            -1,
+            0
+          ],
+          "head": [
+            -0.1,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 6.5,
+          "twist": [
+            0,
+            1,
+            0
+          ],
+          "head": [
+            0.15,
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 8.5,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 9.3,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 10.1,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.35,
+            0.1
+          ]
+        },
+        {
+          "t": 10.9,
+          "twist": [
+            0,
+            1,
+            -1
+          ],
+          "head": [
+            0.0,
+            0.0,
+            -0.35,
+            -0.1
+          ]
+        },
+        {
+          "t": 11.5,
+          "twist": [
+            0,
+            0,
+            2.2
+          ],
+          "head": [
+            0.0,
+            0.15,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.0,
+            0.85
+          ]
+        },
+        {
+          "t": 14.2,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 15.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.25,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 16.0,
+          "twist": [
+            1,
+            0,
+            0
+          ],
+          "head": [
+            0.1,
+            0.0,
+            0.25,
+            0.0
+          ],
+          "triggers": [
+            0.9,
+            0.0
+          ]
+        },
+        {
+          "t": 17.5,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            -0.1,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 18.8,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.3,
+            0.0,
+            0.0
+          ],
+          "triggers": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "t": 19.4,
+          "twist": [
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "voice": {
+        "pitch": 0.75,
+        "brightness": 0.6,
+        "vibrato": 0.45
+      },
+      "song": [
+        {
+          "t": 1.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 1.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 2.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 2.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 3.02,
+          "note": "A4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 4.0,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.28,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.56,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 4.84,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 5.14,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 5.52,
+          "note": "F4",
+          "for": 0.42,
+          "dynamic": "f",
+          "vowel": "oo"
+        },
+        {
+          "t": 6.5,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 6.78,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.06,
+          "note": "G4",
+          "for": 0.24,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 7.34,
+          "note": "E4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "ah"
+        },
+        {
+          "t": 7.64,
+          "note": "G4",
+          "for": 0.34,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 8.02,
+          "note": "A4",
+          "for": 0.36,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 8.5,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 8.8,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.1,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 9.4,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 9.7,
+          "note": "G4",
+          "for": 0.32,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 10.06,
+          "note": "E4",
+          "for": 0.44,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 11.5,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 11.76,
+          "note": "C5",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ee"
+        },
+        {
+          "t": 12.02,
+          "note": "B4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 12.28,
+          "note": "A4",
+          "for": 0.22,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.54,
+          "note": "G4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "oh"
+        },
+        {
+          "t": 12.86,
+          "note": "A4",
+          "for": 0.28,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 13.18,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "eh"
+        },
+        {
+          "t": 13.54,
+          "note": "C5",
+          "for": 0.46,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 15.0,
+          "note": "G4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.36,
+          "note": "A4",
+          "for": 0.3,
+          "dynamic": "ff",
+          "vowel": "ah"
+        },
+        {
+          "t": 15.72,
+          "note": "B4",
+          "for": 0.32,
+          "dynamic": "ff",
+          "vowel": "oh"
+        },
+        {
+          "t": 16.1,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ee"
+        },
+        {
+          "t": 17.55,
+          "note": "G4",
+          "for": 0.26,
+          "dynamic": "mf",
+          "vowel": "oh"
+        },
+        {
+          "t": 17.85,
+          "note": "A4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "ah"
+        },
+        {
+          "t": 18.15,
+          "note": "B4",
+          "for": 0.26,
+          "dynamic": "f",
+          "vowel": "eh"
+        },
+        {
+          "t": 18.8,
+          "note": "C5",
+          "for": 0.55,
+          "dynamic": "ff",
+          "vowel": "ah"
+        }
+      ]
+    }
+  ]
+}

@@ -97,7 +97,7 @@ EPISODE_LENGTH_S = 12.0
 # Dwell time in each commanded posture before a resample may flip it. The
 # lower bound must comfortably exceed a gentle transition (~1.5 s) plus some
 # rest, so "arrive, then hold still" is always trained.
-POSTURE_DWELL_S  = (3.5, 6.5)
+POSTURE_DWELL_S  = (2.5, 4.5)
 # Probability a resample commands SIT (vs STAND). 0.5 → all four combinations
 # of (reset state × command) get equal coverage, including both holds.
 SIT_PROB         = 0.5
@@ -186,6 +186,9 @@ from mjlab_microduck.tasks.microduck_velocity_env_cfg import (
 )
 from mjlab_microduck.tasks.symmetry import PpoWithSymmetryCfg, SYMMETRY_CFG
 
+from .commands import HokeyPokeyCommandCfg
+from . import rewards as hokey_rewards
+
 
 def make_env_cfg(
     play: bool = False,
@@ -264,7 +267,7 @@ def make_env_cfg(
     # Pose target — legs only (head is command-steered). Generous std keeps
     # gradient alive from either end (~1.35 rad knee delta).
     cfg.rewards["posture_pose_legs"] = RewardTermCfg(
-        func=microduck_mdp.posture_pose_match,
+        func=hokey_rewards.sit_stand_pose_match,
         weight=4.0,
         params={
             "command_name":  "twist",
@@ -285,7 +288,7 @@ def make_env_cfg(
 
     # L1 bootstrap — constant gradient toward the commanded pose.
     cfg.rewards["posture_pose_l1"] = RewardTermCfg(
-        func=microduck_mdp.posture_pose_l1,
+        func=hokey_rewards.sit_stand_pose_l1,
         weight=1.0,
         params={
             "command_name":  "twist",
@@ -298,7 +301,7 @@ def make_env_cfg(
     # bootstrap pull across the 55 mm travel, sharp layer so the final cm has
     # real gradient instead of a saturated plateau) + L1 transition driver.
     cfg.rewards["posture_height"] = RewardTermCfg(
-        func=microduck_mdp.posture_height_gaussian,
+        func=hokey_rewards.sit_stand_height,
         weight=1.0,
         params={
             "command_name": "twist",
@@ -308,7 +311,7 @@ def make_env_cfg(
         },
     )
     cfg.rewards["posture_height_sharp"] = RewardTermCfg(
-        func=microduck_mdp.posture_height_gaussian,
+        func=hokey_rewards.sit_stand_height,
         weight=1.0,
         params={
             "command_name": "twist",
@@ -321,7 +324,7 @@ def make_env_cfg(
     # WRONG posture must be clearly net-negative in both directions (staying
     # seated under a stand command was the standup env's stall mode at low L1).
     cfg.rewards["posture_height_l1"] = RewardTermCfg(
-        func=microduck_mdp.posture_height_l1,
+        func=hokey_rewards.sit_stand_height_l1,
         weight=6.0,
         params={
             "command_name": "twist",
@@ -335,7 +338,7 @@ def make_env_cfg(
     # still pays). Destination-only rewards have zero gradient at zero motion;
     # without this the standup env parked seated. Zero under a SIT command.
     cfg.rewards["rise_bootstrap"] = RewardTermCfg(
-        func=microduck_mdp.posture_rise_bootstrap,
+        func=hokey_rewards.sit_stand_rise_bootstrap,
         weight=0.75,
         params={
             "command_name": "twist",
@@ -411,7 +414,7 @@ def make_env_cfg(
     # height (inactive during transitions); the tilt gate pays nothing for a
     # tilted rest (back/face/side flops earn zero — the sit run-2 exploit).
     cfg.rewards["posture_stillness"] = RewardTermCfg(
-        func=microduck_mdp.posture_stillness,
+        func=hokey_rewards.sit_stand_stillness,
         weight=knobs["stillness_reward"],
         params={
             "command_name":  "twist",
@@ -435,7 +438,7 @@ def make_env_cfg(
     # requires the head up at its commanded pose; transient head assist
     # mid-transition stays free (composite ≈0 there anyway).
     cfg.rewards["posture_composite"] = RewardTermCfg(
-        func=microduck_mdp.posture_composite,
+        func=hokey_rewards.sit_stand_composite,
         weight=3.0,
         params={
             "command_name":  "twist",
@@ -448,6 +451,48 @@ def make_env_cfg(
             "pose_std":      0.40,
             "head_std":      0.40,   # head fully dropped (~1.2 rad) → factor ~0.01
         },
+    )
+
+    # ── Hokey Pokey one-leg & turn-around rewards (mode-gated) ───────────────
+    cfg.rewards["stance_foot_planted"] = RewardTermCfg(
+        func=hokey_rewards.stance_foot_planted,
+        weight=3.0,
+        params={"sensor_name": "feet_ground_contact", "command_name": "twist"},
+    )
+    cfg.rewards["hokey_foot_target"] = RewardTermCfg(
+        func=hokey_rewards.hokey_foot_target,
+        weight=6.0,
+        params={"sensor_name": "feet_ground_contact", "command_name": "twist"},
+    )
+    cfg.rewards["hokey_foot_shake"] = RewardTermCfg(
+        func=hokey_rewards.hokey_foot_shake,
+        weight=3.0,
+        params={"sensor_name": "feet_ground_contact", "command_name": "twist"},
+    )
+    cfg.rewards["one_leg_hold_still"] = RewardTermCfg(
+        func=hokey_rewards.one_leg_hold_still,
+        weight=1.5,
+        params={"sensor_name": "feet_ground_contact", "command_name": "twist"},
+    )
+    cfg.rewards["one_leg_stay_in_place"] = RewardTermCfg(
+        func=hokey_rewards.one_leg_stay_in_place,
+        weight=-2.0,
+        params={"command_name": "twist"},
+    )
+    cfg.rewards["hokey_spin_rate"] = RewardTermCfg(
+        func=hokey_rewards.hokey_spin_rate,
+        weight=6.0,
+        params={"command_name": "twist"},
+    )
+    cfg.rewards["hokey_spin_stay_in_place"] = RewardTermCfg(
+        func=hokey_rewards.hokey_spin_stay_in_place,
+        weight=-2.5,
+        params={"command_name": "twist"},
+    )
+    cfg.rewards["hokey_spin_step"] = RewardTermCfg(
+        func=hokey_rewards.hokey_spin_step,
+        weight=1.5,
+        params={"sensor_name": "feet_ground_contact", "command_name": "twist"},
     )
 
     # ── Sim2real regularisers — MATCHED to velocity ─────────────────────────
@@ -467,7 +512,8 @@ def make_env_cfg(
 
     cfg.rewards["body_ang_vel"].params["asset_cfg"].body_names = ("trunk_base",)
     cfg.rewards["body_ang_vel"].weight = -0.05      # velocity value
-    cfg.rewards["angular_momentum"].weight = -0.02  # velocity value
+    cfg.rewards["angular_momentum"].func = hokey_rewards.angular_momentum_non_spin
+    cfg.rewards["angular_momentum"].weight = -0.02  # zeroed during TURN_AROUND spin
     cfg.rewards.pop("soft_landing", None)           # velocity removes it
 
     cfg.rewards["self_collisions"] = RewardTermCfg(
@@ -588,7 +634,7 @@ def make_env_cfg(
     command.ranges.heading    = None
     command.resampling_time_range = POSTURE_DWELL_S
     command.debug_vis = False
-    cfg.commands["twist"] = microduck_mdp.SitStandCommandCfg(
+    cfg.commands["twist"] = HokeyPokeyCommandCfg(
         **{
             **vars(command),
             "sit_prob": SIT_PROB,
@@ -637,8 +683,8 @@ def make_env_cfg(
         params={
             "face_down_prob":          0.0,
             "face_up_prob":            0.0,
-            "sitting_prob":            0.5,
-            "standing_prob":           0.5,
+            "sitting_prob":            0.20,
+            "standing_prob":           0.80,
             "sitting_joint_overrides": SITTING_TARGET_OVERRIDES,
             "sitting_joint_noise_std": 0.10,           # ≈ 6° per joint
             "sitting_tilt_max":        math.radians(8),
@@ -902,6 +948,7 @@ def make_env_cfg(
 
 RL_CFG = RslRlOnPolicyRunnerCfg(
     actor=RslRlModelCfg(
+        class_name="microduck_challenges.got_a_talent.walker:HokeyActor",
         hidden_dims=(512, 256, 128),
         activation="elu",
         obs_normalization=True,  # matches velocity; normalizer MUST be baked into ONNX by export.py
@@ -934,7 +981,7 @@ RL_CFG = RslRlOnPolicyRunnerCfg(
     wandb_project="mjlab_microduck",
     experiment_name="got_a_talent",  # logs/rsl_rl/got_a_talent/
     run_name="got_a_talent",
-    save_interval=250,
+    save_interval=150,
     num_steps_per_env=24,
     max_iterations=15_000,
 )
