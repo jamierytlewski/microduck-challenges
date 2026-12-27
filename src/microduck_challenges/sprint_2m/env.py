@@ -215,7 +215,7 @@ def make_env_cfg(
 
     # Base configuration
     cfg = make_velocity_env_cfg()
-    cfg.episode_length_s = 6.0  # 300 steps: focus on explosive launch + 2 m sprint
+    cfg.episode_length_s = 4.0  # 200 steps: concentrate on 0-2 s launch + acceleration
 
     # Robot setup
     cfg.scene.entities = {"robot": MICRODUCK_WALK_ROBOT_CFG}
@@ -304,19 +304,19 @@ def make_env_cfg(
     # heading error (heading_error, below) so it can value what this term pays.
     cfg.rewards["heading_hold"] = RewardTermCfg(
         func=microduck_mdp.heading_hold_reward,
-        weight=2.0,
-        params={"std": 0.25, "asset_cfg": SceneEntityCfg("robot")},
+        weight=3.0,
+        params={"std": 0.20, "asset_cfg": SceneEntityCfg("robot")},
     )
 
     # Primary high-speed sprint rewards (lane-aligned velocity, drift penalty, fall penalty)
     cfg.rewards["sprint_velocity"] = RewardTermCfg(
         func=sprint_rewards.sprint_velocity,
-        weight=12.0,
+        weight=16.0,
         params={"max_vel": 3.0},
     )
     cfg.rewards["lateral_drift"] = RewardTermCfg(
         func=sprint_rewards.lateral_drift_penalty,
-        weight=-2.0,
+        weight=-3.5,
         params={"max_lat_vel": 2.0},
     )
     cfg.rewards["terminated_penalty"] = RewardTermCfg(
@@ -324,8 +324,8 @@ def make_env_cfg(
         weight=-600.0,  # scaled by dt=0.02 -> -12.0 penalty on fall
     )
 
-    # Action smoothness: gently tightened to curb high-speed wobble/roll.
-    cfg.rewards["action_rate_l2"].weight = -0.10
+    # Action smoothness: slightly loosened for faster leg turnover while keeping stability.
+    cfg.rewards["action_rate_l2"].weight = -0.07
 
     cfg.rewards["foot_clearance"].weight = 0.0
     cfg.rewards["foot_clearance"].params["command_threshold"] = 0.01

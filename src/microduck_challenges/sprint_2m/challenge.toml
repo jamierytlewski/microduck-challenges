@@ -6,7 +6,7 @@ kind  = "perpetual"
 
 [recipe]                  # warm-started sprint recipe
 num_envs       = 4096
-max_iterations = 500
+max_iterations = 750
 seed           = 1
 
 [params.forward_reward]
