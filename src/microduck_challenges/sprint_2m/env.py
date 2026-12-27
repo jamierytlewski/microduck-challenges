@@ -33,18 +33,18 @@ NUM_STEPS_PER_ENV = 24
 # Symmetry
 ENABLE_SYMMETRY = False
 
-# Domain randomization toggles
-ENABLE_COM_RANDOMIZATION = True
-ENABLE_HEAD_COM_RANDOMIZATION = True  # Randomize CoM of the head assembly bodies
+# Domain randomization toggles (disabled for Arena parity: zero pushes, zero obs noise, nominal physics)
+ENABLE_COM_RANDOMIZATION = False
+ENABLE_HEAD_COM_RANDOMIZATION = False  # Randomize CoM of the head assembly bodies
 ENABLE_KP_RANDOMIZATION = False # Was True
 ENABLE_KD_RANDOMIZATION = False # Was True
-ENABLE_MASS_INERTIA_RANDOMIZATION = True  # Can enable once walking is stable
-ENABLE_JOINT_FRICTION_RANDOMIZATION = True  # Scales BAM's friction budget per-env via FrictionDRBamActuator.friction_scale
+ENABLE_MASS_INERTIA_RANDOMIZATION = False  # Can enable once walking is stable
+ENABLE_JOINT_FRICTION_RANDOMIZATION = False  # Scales BAM's friction budget per-env via FrictionDRBamActuator.friction_scale
 ENABLE_JOINT_DAMPING_RANDOMIZATION = False
-ENABLE_ARMATURE_RANDOMIZATION = True  # Reflected rotor inertia (microban-style). DOES affect BAM (armature is set, not zeroed).
-ENABLE_VELOCITY_PUSHES = True  # Velocity-based pushes for robustness training
-ENABLE_IMU_ORIENTATION_RANDOMIZATION = True  # Simulates mounting errors
-ENABLE_ENCODER_BIAS = True  # Per-env joint encoder calibration offset (actor obs sees joint_pos + bias)
+ENABLE_ARMATURE_RANDOMIZATION = False  # Reflected rotor inertia (microban-style). DOES affect BAM (armature is set, not zeroed).
+ENABLE_VELOCITY_PUSHES = False  # Velocity-based pushes for robustness training
+ENABLE_IMU_ORIENTATION_RANDOMIZATION = False  # Simulates mounting errors
+ENABLE_ENCODER_BIAS = False  # Per-env joint encoder calibration offset (actor obs sees joint_pos + bias)
 ENABLE_BASE_ORIENTATION_RANDOMIZATION = False  # Randomize initial tilt to force reactive behavior
 
 # Head/body pose command tracking (replaces the old neck-offset disturbance scheme).
@@ -125,6 +125,8 @@ from mjlab_microduck.robot.microduck_constants import MICRODUCK_WALK_ROBOT_CFG
 from mjlab_microduck.tasks import mdp as microduck_mdp
 from mjlab_microduck.tasks.symmetry import PpoWithSymmetryCfg, SYMMETRY_CFG
 
+from . import rewards as sprint_rewards
+
 
 def heading_error(env: ManagerBasedRlEnv) -> torch.Tensor:
     """How far the trunk has turned from the heading heading_hold holds (rad, wrapped).
@@ -158,12 +160,12 @@ def make_env_cfg(
     }
 
     std_walking = {
-        # Lower body
-        r".*hip_yaw.*": 0.3,
-        r".*hip_roll.*": 0.05,  # 0.1→0.06→0.05 — hold the 5°-inward stance, stop the leg splay to vertical
-        r".*hip_pitch.*": 0.4,
-        r".*knee.*": 0.4,
-        r".*ankle.*": 0.25, # was 0.15
+        # Lower body — loosened for high-speed sprint strides
+        r".*hip_yaw.*": 0.5,
+        r".*hip_roll.*": 0.25,
+        r".*hip_pitch.*": 0.9,
+        r".*knee.*": 0.9,
+        r".*ankle.*": 0.6,
     }
 
     site_names = ["left_foot", "right_foot"]
@@ -213,6 +215,7 @@ def make_env_cfg(
 
     # Base configuration
     cfg = make_velocity_env_cfg()
+    cfg.episode_length_s = 6.0  # 300 steps: focus on explosive launch + 2 m sprint
 
     # Robot setup
     cfg.scene.entities = {"robot": MICRODUCK_WALK_ROBOT_CFG}
@@ -238,19 +241,13 @@ def make_env_cfg(
         "robot", joint_names=(r"^(?!passive_|.*neck.*|.*head.*).*",)
     )
     cfg.rewards["pose"].params["walking_threshold"] = 0.01
-    cfg.rewards["pose"].weight = 1.0
+    cfg.rewards["pose"].weight = 0.1
 
     # Body-specific reward configurations
     cfg.rewards["upright"].params["asset_cfg"].body_names = ("trunk_base",)
-    # upright: deliberately strong (2.0 / std²=0.05, was 1.0 / std²=0.1).
-    # 2026-07 pitch-vs-speed eval: the policy walks with a +2-4° steady forward
-    # lean (p90 ~6-8°) and ~2/3 of push-induced falls at speed are FORWARD. At
-    # weight 1.0 / std²=0.1 a 4° lean cost ~0.05/step — effectively free. At
-    # 2.0 / std²=0.05 it costs ~0.19/step: enough gradient to hold the trunk
-    # level in steady gait while transient lean (push recovery, accel) stays
-    # affordable.
+    # upright: widened std to allow natural 15-25° forward sprint lean.
     cfg.rewards["upright"].weight = knobs["upright_reward"]
-    cfg.rewards["upright"].params["std"] = math.sqrt(0.05)
+    cfg.rewards["upright"].params["std"] = math.sqrt(0.15)
 
     # Foot-specific configurations. In mjlab 1.3.0 foot_swing_height is fully
     # sensor-driven (no asset_cfg); only foot_clearance/foot_slip still carry an
@@ -284,16 +281,17 @@ def make_env_cfg(
     # not by an explicit stillness/no-stepping term.
     cfg.rewards["air_time"].weight = knobs["step_reward"]
     cfg.rewards["air_time"].params["command_threshold"] = 0.01
-    cfg.rewards["air_time"].params["threshold_min"] = 0.125
-    cfg.rewards["air_time"].params["threshold_max"] = 0.300
+    cfg.rewards["air_time"].params["threshold_min"] = 0.05
+    cfg.rewards["air_time"].params["threshold_max"] = 0.35
 
-    cfg.rewards["body_ang_vel"].weight = -0.05
-    cfg.rewards["angular_momentum"].weight = -0.02
+    cfg.rewards["body_ang_vel"].weight = -0.02
+    cfg.rewards["angular_momentum"].weight = -0.01
+    cfg.rewards["dof_pos_limits"].weight = -0.3
 
-    # Velocity tracking rewards
+    # Velocity tracking rewards (kept wired to knobs; widened std so exceeding cmd_x isn't punished)
     cfg.rewards["track_linear_velocity"].weight = knobs["forward_reward"]
-    cfg.rewards["track_linear_velocity"].params["std"] = math.sqrt(0.1)
-    cfg.rewards["track_angular_velocity"].weight = 2.0
+    cfg.rewards["track_linear_velocity"].params["std"] = 1.0
+    cfg.rewards["track_angular_velocity"].weight = 0.5
     cfg.rewards["track_angular_velocity"].params["std"] = math.sqrt(0.5)
 
     # Walk straight. The Arena commands yaw 0 and never tells the policy its
@@ -306,17 +304,34 @@ def make_env_cfg(
     # heading error (heading_error, below) so it can value what this term pays.
     cfg.rewards["heading_hold"] = RewardTermCfg(
         func=microduck_mdp.heading_hold_reward,
-        weight=1.0,
-        params={"std": 0.4, "asset_cfg": SceneEntityCfg("robot")},
+        weight=2.0,
+        params={"std": 0.25, "asset_cfg": SceneEntityCfg("robot")},
     )
 
-    # Action smoothness: stage-0 value; the action_rate_weight curriculum below
-    # ramps it -0.1 → -1.0 by iter 1500.
-    cfg.rewards["action_rate_l2"].weight = -0.1
+    # Primary high-speed sprint rewards (lane-aligned velocity, drift penalty, fall penalty)
+    cfg.rewards["sprint_velocity"] = RewardTermCfg(
+        func=sprint_rewards.sprint_velocity,
+        weight=12.0,
+        params={"max_vel": 3.0},
+    )
+    cfg.rewards["lateral_drift"] = RewardTermCfg(
+        func=sprint_rewards.lateral_drift_penalty,
+        weight=-2.0,
+        params={"max_lat_vel": 2.0},
+    )
+    cfg.rewards["terminated_penalty"] = RewardTermCfg(
+        func=sprint_rewards.terminated_penalty,
+        weight=-250.0,  # scaled by dt=0.02 -> -5.0 penalty on fall
+    )
 
+    # Action smoothness: kept gentle so rapid sprint leg cycling is allowed.
+    cfg.rewards["action_rate_l2"].weight = -0.05
+
+    cfg.rewards["foot_clearance"].weight = 0.0
     cfg.rewards["foot_clearance"].params["command_threshold"] = 0.01
     cfg.rewards["foot_clearance"].params["target_height"] = 0.02  # Increased from 0.01 to penalize dragging
 
+    cfg.rewards["foot_swing_height"].weight = 0.0
     cfg.rewards["foot_swing_height"].params["command_threshold"] = 0.01
     cfg.rewards["foot_swing_height"].params["target_height"] = 0.02  # Increased from 0.01 to force foot lifting
 
@@ -337,14 +352,14 @@ def make_env_cfg(
         mode="reset",
     )
 
-    cfg.events["foot_friction"].params[
-        "asset_cfg"
-    ].geom_names = foot_frictions_geom_names
-    cfg.events["foot_friction"].params["ranges"] = (0.7, 1.3)  # Grippier footpad — narrowed from (0.3, 1.2)
+    del cfg.events["foot_friction"]  # use nominal XML foot friction matching the Arena
+    cfg.events.pop("base_com", None)  # remove base template's CoM offset DR
+    cfg.events["reset_robot_joints"].params["position_range"] = (-0.01, 0.01)  # matches Arena start perturbation
     # Terminate environments that have gone numerically unstable (NaN physics).
     # MuJoCo can produce NaN joint positions on extreme contact impulses.
     # Terminating immediately resets to a valid state before NaN propagates
     # into the observation buffer and corrupts network weights.
+    cfg.terminations["fell_over"].params["limit_angle"] = math.radians(60.0)  # matches Arena fall tilt
     cfg.terminations["nan_state"] = TerminationTermCfg(
         func=microduck_mdp.robot_state_is_nan,
         time_out=False,
@@ -370,6 +385,9 @@ def make_env_cfg(
                 "asset_cfg": SceneEntityCfg("robot"),
             },
         )
+
+    else:
+        cfg.events.pop("push_robot", None)  # remove base template's velocity pushes
 
     # Domain randomization — re-sampled per episode at reset. In mjlab 1.3.0 the
     # stock dr.* ops with operation="add"/"scale" read from the compile-time
@@ -530,12 +548,12 @@ def make_env_cfg(
     )
 
     cfg.observations["actor"].terms["base_ang_vel"].delay_min_lag = 0
-    cfg.observations["actor"].terms["base_ang_vel"].delay_max_lag = 1  # was 3 (=60 ms worst case); real dxl IMU path is fast — ±20 ms envelope (2026-07 audit)
-    cfg.observations["actor"].terms["base_ang_vel"].delay_update_period = 64
+    cfg.observations["actor"].terms["base_ang_vel"].delay_max_lag = 0
+    cfg.observations["actor"].terms["base_ang_vel"].delay_update_period = 0
 
     cfg.observations["actor"].terms[gravity_term_name].delay_min_lag = 0
-    cfg.observations["actor"].terms[gravity_term_name].delay_max_lag = 1  # was 3 (=60 ms worst case); real dxl IMU path is fast — ±20 ms envelope (2026-07 audit)
-    cfg.observations["actor"].terms[gravity_term_name].delay_update_period = 64
+    cfg.observations["actor"].terms[gravity_term_name].delay_max_lag = 0
+    cfg.observations["actor"].terms[gravity_term_name].delay_update_period = 0
 
     # The critic's sensor-derived terms are the one obs path `nan_state` cannot
     # protect (it checks joint + root state; these read raycast/contact sensor
@@ -551,11 +569,11 @@ def make_env_cfg(
         if _term in cfg.observations["critic"].terms:
             cfg.observations["critic"].terms[_term].func = _safe
 
-    # Observation noise configuration (edit these values as needed)
-    cfg.observations["actor"].terms["base_ang_vel"].noise = Unoise(n_min=-0.03, n_max=0.03) # was 0.2
-    cfg.observations["actor"].terms[gravity_term_name].noise = Unoise(n_min=-0.01, n_max=0.01)  # was 0.15
-    cfg.observations["actor"].terms["joint_pos"].noise = Unoise(n_min=-0.001, n_max=0.001)  # was 0.05
-    cfg.observations["actor"].terms["joint_vel"].noise = Unoise(n_min=-0.25, n_max=0.25)  # was 2.0
+    # Observation noise disabled to match Arena (zero observation noise)
+    cfg.observations["actor"].terms["base_ang_vel"].noise = None
+    cfg.observations["actor"].terms[gravity_term_name].noise = None
+    cfg.observations["actor"].terms["joint_pos"].noise = None
+    cfg.observations["actor"].terms["joint_vel"].noise = None
 
     # IMU mounting-misalignment DR (per-env constant rotation of the IMU-derived
     # observations). Applied to the ACTOR only (the policy sees a slightly rotated
@@ -607,7 +625,7 @@ def make_env_cfg(
     # standup/ground_pick envs mutate commands["twist"] in place, zeroing ranges)
     command: UniformVelocityCommandCfg = deepcopy(cfg.commands["twist"])
     cfg.commands["twist"] = command
-    command.rel_standing_envs = 0.02  # small but non-zero from the start, ramped up by curriculum
+    command.rel_standing_envs = 0.0  # Arena never commands standing in sprint-2m
     command.rel_heading_envs = 0.0
     # The ranges are the Arena event's own (arena/events/sprint-2m.toml):
     # straight ahead, the event's sweep of commanded speeds, never sideways or
@@ -669,7 +687,7 @@ def make_env_cfg(
     # (no all-or-nothing).
     cfg.rewards["head_pose_tracking"] = RewardTermCfg(
         func=microduck_mdp.head_pose_tracking,
-        weight=2.0,
+        weight=0.1,
         params={"command_name": "head_pose", "std": 0.5},
     )
     # body_pose: infra kept intact but DISABLED (weight 0) — the obs slot and
@@ -708,43 +726,8 @@ def make_env_cfg(
     cfg.scene.terrain.terrain_type = "plane"
     cfg.scene.terrain.terrain_generator = None
 
-    # action_rate weight ramp: gentle smoothing while the gait bootstraps, then
-    # tighten to -1.0 by iter 1500.
-    cfg.curriculum["action_rate_weight"] = CurriculumTermCfg(
-        func=microduck_mdp.reward_weight,
-        params={
-            "reward_name": "action_rate_l2",
-            "weight_stages": [
-                {"step": 0, "weight": -0.1},
-                {"step": 500 * NUM_STEPS_PER_ENV, "weight": -0.2},
-                {"step": 750 * NUM_STEPS_PER_ENV, "weight": -0.4},
-                {"step": 1000 * NUM_STEPS_PER_ENV, "weight": -0.6},
-                {"step": 1250 * NUM_STEPS_PER_ENV, "weight": -0.8},
-                {"step": 1500 * NUM_STEPS_PER_ENV, "weight": -1.0},
-            ],
-        },
-    )
-
-    # Gradually increase standing env fraction after walking is established
-    cfg.curriculum["standing_envs"] = CurriculumTermCfg(
-        func=microduck_mdp.standing_envs_curriculum,
-        params={
-            "command_name": "twist",
-            "standing_stages": [
-                {"step": 0,           "rel_standing_envs": 0.02},
-                {"step": 500 * 24,    "rel_standing_envs": 0.05},
-                {"step": 750 * 24,    "rel_standing_envs": 0.1},
-                {"step": 1000 * 24,   "rel_standing_envs": 0.15},
-                {"step": 1500 * 24,   "rel_standing_envs": 0.2},
-                {"step": 2000 * 24,   "rel_standing_envs": 0.25},
-            ],
-        },
-    )
-
-    # NOTE: no velocity-command-range curriculum — ranges are fixed (see the
-    # command section above). Same for head_pose: no range curriculum — the
-    # head stays at its small initial range for the whole run (see the
-    # head_pose command section above).
+    # NOTE: action_rate_weight, standing_envs, and head_pose_bias_weight
+    # curricula are removed for the high-speed sprint.
 
     # Body pose command range curriculum: stay small in vel env. Standup env
     # overrides this curriculum with wide ranges + heavy reward weight.
@@ -806,28 +789,12 @@ def make_env_cfg(
     del cfg.curriculum["terrain_levels"]
     del cfg.curriculum["command_vel"]
 
-    # head_pose_bias ramp: OFF until iter 600, then 1.0 → 3.0 by iter 1500.
-    # Held at 0 early because a posture-precision term is a distraction before
-    # a gait exists. At weight 3.0 a 15° residual bias costs 0.79/step and a
-    # 2° bias costs 0.10/step.
-    cfg.curriculum["head_pose_bias_weight"] = CurriculumTermCfg(
-        func=microduck_mdp.reward_weight,
-        params={
-            "reward_name": "head_pose_bias",
-            "weight_stages": [
-                {"step": 0, "weight": 0.0},
-                {"step": 600 * NUM_STEPS_PER_ENV, "weight": 1.0},
-                {"step": 1000 * NUM_STEPS_PER_ENV, "weight": 2.0},
-                {"step": 1500 * NUM_STEPS_PER_ENV, "weight": 3.0},
-            ],
-        },
-    )
-
     return cfg
 
 
 RL_CFG = RslRlOnPolicyRunnerCfg(
     actor=RslRlModelCfg(
+        class_name="microduck_challenges.sprint_2m.walker:SprintActor",
         hidden_dims=(512, 256, 128),
         activation="elu",
         obs_normalization=True,
@@ -846,7 +813,7 @@ RL_CFG = RslRlOnPolicyRunnerCfg(
         value_loss_coef=1.0,
         use_clipped_value_loss=True,
         clip_param=0.2,
-        entropy_coef=0.01,
+        entropy_coef=0.015,
         num_learning_epochs=5,
         num_mini_batches=4,
         learning_rate=1.0e-3,
@@ -860,7 +827,7 @@ RL_CFG = RslRlOnPolicyRunnerCfg(
     wandb_project="mjlab_microduck",
     experiment_name="sprint_2m",  # logs/rsl_rl/sprint_2m/
     run_name="sprint_2m",
-    save_interval=250,
+    save_interval=100,
     num_steps_per_env=24,
     max_iterations=50_000,
 )
